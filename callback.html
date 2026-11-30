@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hubungkan TikTok · Pelan-Pelan Paham</title><link rel="icon" href="ikon.png"><link rel="stylesheet" href="gaya.css">
+<style>
+  pre{white-space:pre-wrap;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}
+  button{font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+</style></head>
+<body><main>
+<div class="brand">Pelan-Pelan Paham</div>
+<h1 id="judul">Menghubungkan TikTok…</h1>
+<p id="info"></p>
+<div id="hasil" hidden>
+  <p>Jalankan perintah ini di SSH server (kode hanya berlaku beberapa menit dan sekali pakai):</p>
+  <pre id="cmd"></pre>
+  <button id="salin" type="button">Salin perintah</button> <span id="ok"></span>
+</div>
+<footer>Halaman ini tidak menyimpan atau mengirim apa pun; kode hanya tampil di browser Anda.</footer>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code"), err = q.get("error"), desc = q.get("error_description");
+  const judul = document.getElementById("judul"), info = document.getElementById("info");
+  if (code) {
+    judul.textContent = "Izin diberikan ✓";
+    const cmd = "python3 sosmed/tiktok.py tukar-kode '" + code.replace(/'/g, "") + "'";
+    document.getElementById("cmd").textContent = cmd;
+    document.getElementById("hasil").hidden = false;
+    document.getElementById("salin").onclick = async () => {
+      try { await navigator.clipboard.writeText(cmd); document.getElementById("ok").textContent = "Tersalin"; }
+      catch (e) { document.getElementById("ok").textContent = "Salin manual dari kotak di atas"; }
+    };
+    // hapus kode dari address bar setelah ditampilkan
+    history.replaceState(null, "", location.pathname);
+  } else if (err) {
+    judul.textContent = "Izin tidak diberikan";
+    info.textContent = err + (desc ? ": " + desc : "");
+  } else {
+    judul.textContent = "Halaman callback TikTok";
+    info.textContent = "Halaman ini dipakai saat menghubungkan akun TikTok ke alat unggah pribadi kami.";
+  }
+</script>
+</body></html>
